@@ -1,0 +1,51 @@
+{
+  "name": "ProgressUpdate",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "work_stage": {
+      "type": "string",
+      "title": "Work Stage"
+    },
+    "physical_progress": {
+      "type": "number",
+      "title": "Physical Progress %"
+    },
+    "financial_progress": {
+      "type": "number",
+      "title": "Financial Progress %"
+    },
+    "quantity_completed": {
+      "type": "number",
+      "title": "Quantity Completed"
+    },
+    "remarks": {
+      "type": "string",
+      "title": "Remarks"
+    },
+    "issues": {
+      "type": "string",
+      "title": "Issues"
+    },
+    "ai_visual_estimate": {
+      "type": "number",
+      "title": "AI Visual Estimate %"
+    },
+    "ai_progress_diff": {
+      "type": "number",
+      "title": "AI Progress Difference"
+    },
+    "anomaly_flag": {
+      "type": "boolean",
+      "default": false,
+      "title": "Anomaly Flag"
+    }
+  },
+  "required": [
+    "project_id",
+    "physical_progress"
+  ]
+}

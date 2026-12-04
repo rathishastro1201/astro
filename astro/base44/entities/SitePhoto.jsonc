@@ -1,0 +1,112 @@
+{
+  "name": "SitePhoto",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "file_url": {
+      "type": "string",
+      "title": "File URL"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Captured At"
+    },
+    "latitude": {
+      "type": "number",
+      "title": "Captured Latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "title": "Captured Longitude"
+    },
+    "gps_accuracy": {
+      "type": "number",
+      "title": "GPS Accuracy (m)"
+    },
+    "project_latitude": {
+      "type": "number",
+      "title": "Project Latitude"
+    },
+    "project_longitude": {
+      "type": "number",
+      "title": "Project Longitude"
+    },
+    "distance_meters": {
+      "type": "number",
+      "title": "Distance from Project (m)"
+    },
+    "gps_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "WARNING",
+        "CRITICAL",
+        "NO_GPS",
+        "NO_PROJECT_GPS"
+      ],
+      "default": "NO_GPS",
+      "title": "GPS Status"
+    },
+    "ai_quality": {
+      "type": "string",
+      "enum": [
+        "good",
+        "poor",
+        "blurry",
+        "dark"
+      ],
+      "default": "good",
+      "title": "AI Quality"
+    },
+    "image_quality_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "BLURRY",
+        "DARK",
+        "POOR"
+      ],
+      "default": "VERIFIED",
+      "title": "Image Quality Status"
+    },
+    "ai_visual_progress": {
+      "type": "number",
+      "title": "AI Visual Progress %"
+    },
+    "is_duplicate": {
+      "type": "boolean",
+      "default": false,
+      "title": "Is Duplicate"
+    },
+    "duplicate_status": {
+      "type": "string",
+      "enum": [
+        "CLEAN",
+        "DUPLICATE"
+      ],
+      "default": "CLEAN",
+      "title": "Duplicate Status"
+    },
+    "ai_image_status": {
+      "type": "string",
+      "enum": [
+        "AUTHENTIC",
+        "SUSPECTED_MANIPULATED"
+      ],
+      "default": "AUTHENTIC",
+      "title": "AI Image Status"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "project_id",
+    "file_url"
+  ]
+}

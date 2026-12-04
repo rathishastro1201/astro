@@ -1,0 +1,38 @@
+{
+  "name": "Warning",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "finding_id": {
+      "type": "string",
+      "title": "Finding ID"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "under_review",
+        "resolved",
+        "escalated",
+        "false_positive"
+      ],
+      "default": "new",
+      "title": "Status"
+    },
+    "resolution": {
+      "type": "string",
+      "title": "Resolution"
+    },
+    "resolved_by": {
+      "type": "string",
+      "title": "Resolved By"
+    }
+  },
+  "required": [
+    "project_id",
+    "status"
+  ]
+}

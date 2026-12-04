@@ -1,0 +1,184 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "project_code": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "name": {
+      "type": "string",
+      "title": "Project Name"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "district": {
+      "type": "string",
+      "title": "District"
+    },
+    "constituency": {
+      "type": "string",
+      "title": "Constituency"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category"
+    },
+    "location_lat": {
+      "type": "number",
+      "title": "Latitude"
+    },
+    "location_lng": {
+      "type": "number",
+      "title": "Longitude"
+    },
+    "sanctioned_amount": {
+      "type": "number",
+      "title": "Sanctioned Amount"
+    },
+    "released_amount": {
+      "type": "number",
+      "title": "Released Amount"
+    },
+    "spent_amount": {
+      "type": "number",
+      "title": "Spent Amount"
+    },
+    "physical_progress": {
+      "type": "number",
+      "title": "Physical Progress %"
+    },
+    "financial_progress": {
+      "type": "number",
+      "title": "Financial Progress %"
+    },
+    "expected_progress": {
+      "type": "number",
+      "title": "Expected Progress %"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "recommended",
+        "approved",
+        "sanctioned",
+        "fund_released",
+        "work_started",
+        "in_progress",
+        "under_review",
+        "completed"
+      ],
+      "default": "created",
+      "title": "Status"
+    },
+    "map_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "under_review",
+        "clarification",
+        "warning",
+        "escalated"
+      ],
+      "default": "under_review",
+      "title": "Map Status"
+    },
+    "current_stage": {
+      "type": "string",
+      "title": "Current Stage"
+    },
+    "risk_score": {
+      "type": "number",
+      "default": 0,
+      "title": "Risk Score"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "default": "LOW",
+      "title": "Risk Level"
+    },
+    "mp_name": {
+      "type": "string",
+      "title": "MP Name"
+    },
+    "engineer_id": {
+      "type": "string",
+      "title": "Engineer ID"
+    },
+    "manager_id": {
+      "type": "string",
+      "title": "Manager ID"
+    },
+    "ia_id": {
+      "type": "string",
+      "title": "IA ID"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Start Date"
+    },
+    "completion_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Completion Date"
+    },
+    "demo_tag": {
+      "type": "string",
+      "title": "Demo Tag"
+    }
+  },
+  "required": [
+    "project_code",
+    "name",
+    "district",
+    "constituency"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.constituency": "{{user.data.jurisdiction}}"
+        },
+        {
+          "data.district": "{{user.data.jurisdiction}}"
+        },
+        {
+          "data.engineer_id": "{{user.id}}"
+        },
+        {
+          "data.ia_id": "{{user.id}}"
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

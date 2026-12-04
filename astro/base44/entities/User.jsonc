@@ -1,0 +1,33 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "user",
+        "MP",
+        "SNA",
+        "DA",
+        "IA",
+        "PWD",
+        "PE",
+        "ARO",
+        "ADMIN",
+        "PM",
+        "SENIOR"
+      ],
+      "default": "user",
+      "title": "Role"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "title": "Jurisdiction (constituency/district/state)"
+    },
+    "state": {
+      "type": "string",
+      "title": "State"
+    }
+  }
+}

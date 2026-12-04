@@ -1,0 +1,34 @@
+{
+  "name": "IAReview",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approve_explanation",
+        "request_more_evidence",
+        "keep_under_review",
+        "escalate",
+        "resolve_warning",
+        "return_to_engineer"
+      ],
+      "title": "Decision"
+    },
+    "comments": {
+      "type": "string",
+      "title": "Comments"
+    },
+    "reviewer_name": {
+      "type": "string",
+      "title": "Reviewer Name"
+    }
+  },
+  "required": [
+    "project_id",
+    "decision"
+  ]
+}

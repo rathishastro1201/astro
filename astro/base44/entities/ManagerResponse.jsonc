@@ -1,0 +1,49 @@
+{
+  "name": "ManagerResponse",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "question_id": {
+      "type": "string",
+      "title": "Question ID"
+    },
+    "explanation": {
+      "type": "string",
+      "title": "Explanation"
+    },
+    "evidence_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence URLs"
+    },
+    "ai_evaluation": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "resolved",
+        "partially_resolved",
+        "not_resolved",
+        "high_risk"
+      ],
+      "default": "pending",
+      "title": "AI Evaluation"
+    },
+    "ai_label": {
+      "type": "string",
+      "title": "AI Label"
+    },
+    "ai_note": {
+      "type": "string",
+      "title": "AI Note"
+    }
+  },
+  "required": [
+    "project_id",
+    "explanation"
+  ]
+}

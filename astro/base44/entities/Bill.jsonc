@@ -1,0 +1,163 @@
+{
+  "name": "Bill",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "bill_number": {
+      "type": "string",
+      "title": "Bill Number"
+    },
+    "invoice_number": {
+      "type": "string",
+      "title": "Invoice Number"
+    },
+    "invoice_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Invoice Date"
+    },
+    "bill_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Bill Date"
+    },
+    "vendor": {
+      "type": "string",
+      "title": "Vendor Name"
+    },
+    "vendor_address": {
+      "type": "string",
+      "title": "Vendor Address"
+    },
+    "gst_number": {
+      "type": "string",
+      "title": "GST Number"
+    },
+    "quantity": {
+      "type": "number",
+      "title": "Quantity"
+    },
+    "unit": {
+      "type": "string",
+      "title": "Unit"
+    },
+    "rate": {
+      "type": "number",
+      "title": "Unit Price"
+    },
+    "subtotal": {
+      "type": "number",
+      "title": "Subtotal"
+    },
+    "tax": {
+      "type": "number",
+      "title": "Tax"
+    },
+    "total_amount": {
+      "type": "number",
+      "title": "Total Amount"
+    },
+    "payment_ref": {
+      "type": "string",
+      "title": "Payment Reference"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      },
+      "title": "Line Items"
+    },
+    "file_url": {
+      "type": "string",
+      "title": "File URL"
+    },
+    "file_type": {
+      "type": "string",
+      "title": "File Type"
+    },
+    "ocr_data": {
+      "type": "object",
+      "title": "OCR Data"
+    },
+    "ocr_text": {
+      "type": "string",
+      "title": "OCR Text"
+    },
+    "ocr_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "partial",
+        "failed"
+      ],
+      "default": "pending",
+      "title": "OCR Status"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "valid",
+        "warning",
+        "suspicious",
+        "critical",
+        "invalid_document",
+        "calculation_mismatch",
+        "duplicate",
+        "verified"
+      ],
+      "default": "pending",
+      "title": "Validation Status"
+    },
+    "anomaly_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "WARNING",
+        "SUSPICIOUS",
+        "CRITICAL",
+        "INVALID"
+      ],
+      "default": "VALID",
+      "title": "Anomaly Status"
+    },
+    "anomalies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "title": "Anomalies"
+    },
+    "is_valid_document": {
+      "type": "boolean",
+      "default": true,
+      "title": "Is Valid Document"
+    }
+  },
+  "required": [
+    "project_id",
+    "bill_number"
+  ]
+}

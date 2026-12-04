@@ -1,0 +1,65 @@
+{
+  "name": "ClarificationQuestion",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "bill_id": {
+      "type": "string",
+      "title": "Bill ID"
+    },
+    "finding_id": {
+      "type": "string",
+      "title": "Finding ID"
+    },
+    "question": {
+      "type": "string",
+      "title": "Question"
+    },
+    "reason": {
+      "type": "string",
+      "title": "AI Reason"
+    },
+    "evidence": {
+      "type": "string",
+      "title": "Evidence"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "default": "MEDIUM",
+      "title": "Risk Level"
+    },
+    "generated_date": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Generated Date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "answered",
+        "responded",
+        "under_ai_review",
+        "accepted",
+        "escalated",
+        "closed",
+        "resolved"
+      ],
+      "default": "pending",
+      "title": "Status"
+    }
+  },
+  "required": [
+    "project_id",
+    "question"
+  ]
+}

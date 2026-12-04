@@ -1,0 +1,70 @@
+{
+  "name": "AIFinding",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "title": "Project Code"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "financial",
+        "photo",
+        "gps",
+        "progress",
+        "bill",
+        "duplicate",
+        "delay",
+        "compliance",
+        "material"
+      ],
+      "title": "Category"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "default": "MEDIUM",
+      "title": "Severity"
+    },
+    "reason": {
+      "type": "string",
+      "title": "Reason"
+    },
+    "evidence": {
+      "type": "string",
+      "title": "Evidence"
+    },
+    "recommended_action": {
+      "type": "string",
+      "title": "Recommended Action"
+    },
+    "risk_score": {
+      "type": "number",
+      "default": 50,
+      "title": "Risk Score"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "under_review",
+        "resolved",
+        "escalated",
+        "false_positive"
+      ],
+      "default": "new",
+      "title": "Status"
+    }
+  },
+  "required": [
+    "project_id",
+    "category",
+    "reason"
+  ]
+}
